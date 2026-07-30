@@ -1,0 +1,10 @@
+- PEP8
+- Meaningful variable names
+- No repeated code
+- Create helper functions
+- Use sklearn Pipeline
+- Use ColumnTransformer
+- Avoid data leakage
+- Random state everywhere: 42
+- Type hints where useful
+- Markdown before every code block

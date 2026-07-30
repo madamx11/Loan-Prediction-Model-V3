@@ -1,0 +1,7 @@
+- Colour palette
+- Figure size
+- Titles
+- Font size
+- Axis labels
+- Saving figures
+- Business interpretation under every chart

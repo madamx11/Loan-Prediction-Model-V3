@@ -1,0 +1,7 @@
+- Feature importance
+- Permutation importance
+- SHAP
+- Partial Dependence Plot
+- ICE Plot
+- Decision path
+- Business interpretation

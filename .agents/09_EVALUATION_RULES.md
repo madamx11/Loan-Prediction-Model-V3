@@ -1,0 +1,14 @@
+- Accuracy
+- Precision
+- Recall
+- F1
+- ROC AUC
+- PR Curve
+- Confusion Matrix
+- Classification Report
+- Learning Curve
+- Validation Curve
+- Calibration Curve
+- Lift Curve
+- Gain Curve
+- Threshold analysis

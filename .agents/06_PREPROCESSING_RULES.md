@@ -1,0 +1,10 @@
+- Missing values
+- Duplicates
+- Encoding
+- Scaling
+- Train-test split
+- Pipeline
+- ColumnTransformer
+- Feature engineering
+- Class imbalance
+- Data leakage prevention

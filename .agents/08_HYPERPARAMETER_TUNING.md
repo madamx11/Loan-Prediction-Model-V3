@@ -1,0 +1,6 @@
+- GridSearchCV rules
+- RandomizedSearchCV rules
+- Cross-validation
+- Parameter grids
+- Early stopping
+- Evaluation
