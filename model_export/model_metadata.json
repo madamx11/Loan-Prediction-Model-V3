@@ -4,14 +4,14 @@
   "training_samples": 4800,
   "test_samples": 1200,
   "metrics": {
-    "Accuracy": 0.8575,
-    "Precision": 0.7792,
-    "Recall": 0.8519,
-    "F1 Score": 0.8139,
-    "ROC AUC": 0.9441,
-    "Balanced Accuracy": 0.8563,
-    "Matthews Corr Coef": 0.7007,
-    "Cohen Kappa": 0.6988
+    "Accuracy": 0.8542,
+    "Precision": 0.7762,
+    "Recall": 0.8451,
+    "F1 Score": 0.8092,
+    "ROC AUC": 0.9387,
+    "Balanced Accuracy": 0.8522,
+    "Matthews Corr Coef": 0.6931,
+    "Cohen Kappa": 0.6915
   },
   "feature_columns": [
     "AGE",
@@ -41,6 +41,7 @@
     "CIBIL_SCORE",
     "LOAN_PURPOSE",
     "REQUESTED_LOAN_AMOUNT",
+    "HIDDEN_DEBT_AMOUNT",
     "LOAN_TO_INCOME",
     "NET_DISPOSABLE_INCOME",
     "SAVINGS_RATE",
