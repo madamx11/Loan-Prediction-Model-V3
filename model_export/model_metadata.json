@@ -1,17 +1,17 @@
 {
-  "model_name": "Random Forest",
+  "model_name": "Gradient Boosting",
   "random_state": 42,
   "training_samples": 4800,
   "test_samples": 1200,
   "metrics": {
-    "Accuracy": 0.8542,
-    "Precision": 0.7762,
-    "Recall": 0.8451,
-    "F1 Score": 0.8092,
-    "ROC AUC": 0.9387,
-    "Balanced Accuracy": 0.8522,
-    "Matthews Corr Coef": 0.6931,
-    "Cohen Kappa": 0.6915
+    "Accuracy": 0.8492,
+    "Precision": 0.8028,
+    "Recall": 0.779,
+    "F1 Score": 0.7908,
+    "ROC AUC": 0.9352,
+    "Balanced Accuracy": 0.8343,
+    "Matthews Corr Coef": 0.6731,
+    "Cohen Kappa": 0.6729
   },
   "feature_columns": [
     "AGE",
