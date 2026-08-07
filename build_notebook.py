@@ -1048,10 +1048,15 @@ cells.append(code("""
         train_time = time.time() - t_start
 
         t_start = time.time()
-        y_pred = pipe.predict(X_test)
-        pred_time = time.time() - t_start
-
         y_proba = pipe.predict_proba(X_test)[:, 1] if hasattr(model, 'predict_proba') else None
+        
+        # Apply 0.70 Threshold for Precision
+        if y_proba is not None:
+            y_pred = (y_proba >= 0.70).astype(int)
+        else:
+            y_pred = pipe.predict(X_test)
+            
+        pred_time = time.time() - t_start
 
         acc  = accuracy_score(y_test, y_pred)
         prec = precision_score(y_test, y_pred, zero_division=0)
@@ -1077,7 +1082,8 @@ cells.append(code("""
         trained_pipelines[name] = pipe
         print(f"✅  Acc={acc:.4f}  F1={f1:.4f}  ROC={roc:.4f}  [{prep_type}]" if roc else f"✅  Acc={acc:.4f}  F1={f1:.4f}  [{prep_type}]")
 
-    results_df = pd.DataFrame(results).sort_values('F1 Score', ascending=False).reset_index(drop=True)
+    # Sort by ROC AUC because it is the most robust metric for a model where we plan to manually tune the probability threshold
+    results_df = pd.DataFrame(results).sort_values(['ROC AUC', 'Precision'], ascending=[False, False]).reset_index(drop=True)
     print("\\n✅ All models trained.")
 """))
 
@@ -1106,8 +1112,13 @@ cells.append(md("""
 cells.append(code("""
     def plot_model_evaluation(name, pipeline, X_test, y_test, palette=PALETTE_BINARY):
         \"\"\"Generate confusion matrix, ROC, and PR curves for a single model.\"\"\"
-        y_pred = pipeline.predict(X_test)
         y_proba = pipeline.predict_proba(X_test)[:, 1] if hasattr(pipeline.named_steps['classifier'], 'predict_proba') else None
+        
+        # Apply 0.70 Threshold for Precision
+        if y_proba is not None:
+            y_pred = (y_proba >= 0.70).astype(int)
+        else:
+            y_pred = pipeline.predict(X_test)
 
         fig, axes = plt.subplots(1, 3, figsize=(20, 5))
 
@@ -1352,8 +1363,9 @@ cells.append(md("""
 
 cells.append(code("""
     # ── Final predictions ───────────────────────────────────────────────────
-    y_pred_final = tuned_pipeline.predict(X_test)
     y_proba_final = tuned_pipeline.predict_proba(X_test)[:, 1]
+    # Apply 0.70 Threshold for Precision
+    y_pred_final = (y_proba_final >= 0.70).astype(int)
 
     final_metrics = {
         'Accuracy': accuracy_score(y_test, y_pred_final),
@@ -1747,8 +1759,9 @@ cells.append(code("""
     sample = X_test.sample(1, random_state=RANDOM_STATE)
     true_label = y_test.loc[sample.index].values[0]
 
-    prediction = loaded_pipeline.predict(sample)[0]
     probability = loaded_pipeline.predict_proba(sample)[0]
+    # Apply 0.70 Threshold for Precision
+    prediction = 1 if probability[1] >= 0.70 else 0
 
     print(f"\\n  Sample Applicant:")
     for col in sample.columns:
