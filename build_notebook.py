@@ -1186,7 +1186,8 @@ cells.append(code("""
     cv_results = []
 
     for name, pipe in trained_pipelines.items():
-        scores = cross_val_score(pipe, X_train, y_train, cv=cv, scoring='f1', n_jobs=-1)
+        # Using ROC AUC to measure pure ranking power
+        scores = cross_val_score(pipe, X_train, y_train, cv=cv, scoring='roc_auc', n_jobs=-1)
         cv_results.append({
             'Model': name,
             'Mean F1': scores.mean(),
@@ -1329,8 +1330,8 @@ cells.append(code("""
             estimator=best_base_pipe,
             param_distributions=search_params,
             n_iter=60,
-            cv=StratifiedKFold(n_splits=5, shuffle=True, random_state=RANDOM_STATE),
-            scoring='f1',
+            cv=cv,
+            scoring='roc_auc',
             random_state=RANDOM_STATE,
             n_jobs=-1,
             verbose=1,
@@ -1340,7 +1341,7 @@ cells.append(code("""
         print(f"Starting RandomizedSearchCV for {best_model_name}...")
         random_search.fit(X_train, y_train)
 
-        print(f"\\n🏆 Best F1 (CV): {random_search.best_score_:.4f}")
+        print(f"\\n🏆 Best ROC AUC (CV): {random_search.best_score_:.4f}")
         print(f"Best Parameters:")
         for k, v in random_search.best_params_.items():
             print(f"  {k}: {v}")
@@ -1475,7 +1476,7 @@ cells.append(code("""
 
     perm_result = permutation_importance(
         classifier, X_test_transformed, y_test,
-        n_repeats=10, random_state=RANDOM_STATE, n_jobs=-1, scoring='f1'
+        n_repeats=10, random_state=RANDOM_STATE, n_jobs=-1, scoring='roc_auc'
     )
 
     perm_df = pd.DataFrame({
