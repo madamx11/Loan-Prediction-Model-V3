@@ -1,17 +1,17 @@
 {
-  "model_name": "Gradient Boosting",
+  "model_name": "XGBoost",
   "random_state": 42,
-  "training_samples": 4800,
+  "training_samples": 3600,
   "test_samples": 1200,
   "metrics": {
-    "Accuracy": 0.8458,
-    "Precision": 0.8757,
-    "Recall": 0.6743,
-    "F1 Score": 0.7619,
-    "ROC AUC": 0.9352,
-    "Balanced Accuracy": 0.8095,
-    "Matthews Corr Coef": 0.6629,
-    "Cohen Kappa": 0.6507
+    "Accuracy": 0.8683,
+    "Precision": 0.8402,
+    "Recall": 0.7904,
+    "F1 Score": 0.8146,
+    "ROC AUC": 0.9459,
+    "Balanced Accuracy": 0.8519,
+    "Matthews Corr Coef": 0.7134,
+    "Cohen Kappa": 0.7126
   },
   "feature_columns": [
     "AGE",
@@ -41,7 +41,6 @@
     "CIBIL_SCORE",
     "LOAN_PURPOSE",
     "REQUESTED_LOAN_AMOUNT",
-    "HIDDEN_DEBT_AMOUNT",
     "LOAN_TO_INCOME",
     "NET_DISPOSABLE_INCOME",
     "SAVINGS_RATE",
